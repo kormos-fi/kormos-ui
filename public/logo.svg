@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+  <!-- Circular background -->
+  <circle cx="60" cy="60" r="58" fill="#0F1013" stroke="#3B82F6" stroke-width="4"/>
+  
+  <!-- Candles -->
+  <rect x="35" y="40" width="8" height="40" rx="2" fill="#22C55E"/>
+  <rect x="55" y="30" width="8" height="50" rx="2" fill="#EF4444"/>
+  <rect x="75" y="45" width="8" height="35" rx="2" fill="#22C55E"/>
+
+  <!-- Tap icon (finger/pointer) -->
+  <path d="M60 85C60 78 66 72 73 72H80C87 72 93 78 93 85C93 91 88 96 82 96H72C65 96 60 91 60 85Z" fill="#3B82F6"/>
+</svg>
