@@ -1,1 +1,0 @@
-export { LockPage } from './LockPage'

@@ -1,24 +1,46 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { useMemo } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { ConnectionProvider, WalletProvider } from '@solana/wallet-adapter-react';
+import { WalletModalProvider } from '@solana/wallet-adapter-react-ui';
+import { PhantomWalletAdapter, SolflareWalletAdapter } from '@solana/wallet-adapter-wallets';
+import { Layout } from '@/components/layout/layout';
+import { HomePage } from '@/pages/home-page';
+import { AboutPage } from '@/pages/about-page';
+import { Notifications } from '@/components/notifications/notifications';
+import { getRpcEndpoint, getNetwork } from '@/config/rpc';
+import '@solana/wallet-adapter-react-ui/styles.css';
+import './App.scss';
 
-import { Header } from './components/Header'
-import { ModalRenderer } from './components/Modals'
-import { EarnPage, LockPage, PortfolioPage } from './pages'
+function App() {
+  const endpoint = useMemo(() => getRpcEndpoint(), []);
+  // Network is configured but not directly used in WalletProvider in current setup
+  useMemo(() => getNetwork(), []);
 
-const App = () => {
+  const wallets = useMemo(
+    () => [
+      new PhantomWalletAdapter(),
+      new SolflareWalletAdapter(),
+    ],
+    []
+  );
+
   return (
-    <div className="min-h-dvh text-slate-700">
-      <Header />
-      <main className="pt-10 pb-10 md:pt-18">
-        <Routes>
-          <Route path="/" element={<Navigate to="/earn" replace />} />
-          <Route path="/earn" element={<EarnPage />} />
-          <Route path="/lock" element={<LockPage />} />
-          <Route path="/portfolio" element={<PortfolioPage />} />
-        </Routes>
-      </main>
-      <ModalRenderer />
-    </div>
-  )
+    <ConnectionProvider endpoint={endpoint}>
+      <WalletProvider wallets={wallets} autoConnect>
+        <WalletModalProvider>
+          <BrowserRouter>
+            <Layout>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/about" element={<AboutPage />} />
+              </Routes>
+            </Layout>
+            <Notifications />
+          </BrowserRouter>
+        </WalletModalProvider>
+      </WalletProvider>
+    </ConnectionProvider>
+  );
 }
 
-export default App
+export default App;

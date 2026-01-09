@@ -1,128 +1,27 @@
-@import 'tailwindcss';
-@import 'tw-animate-css';
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
 
-@theme {
-  --color-white: #ffffff;
-  --color-black: #000000;
+  color-scheme: light;
+  color: #1a1a1a;
+  background-color: #ffffff;
 
-  --color-blue-50: #9fc1db;
-  --color-blue-100: #148ced;
-  --color-blue-200: #2563eb;
-  --color-blue-300: #1d4ed8;
-  --color-blue-400: #0d69b3;
-  --color-blue-500: #13578d;
-  --color-blue-600: #0c548e;
-  --color-blue-700: #0b3e68;
-  --color-blue-800: #072a46;
-  --color-blue-900: #05223c;
-  --color-blue-950: #031726;
-
-  --color-green-100: #29ff74;
-  --color-red-100: #ff2454;
-
-  --font-rubik: 'Rubik', sans-serif;
-  --font-londrina: 'Londrina Solid', cursive;
-
-  --breakpoint-md: 960px;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@layer utilities {
-  .bg-blue-gradient {
-    background: linear-gradient(180deg, #03b8cb 0%, #0040d9 100%);
-  }
-
-  .bg-blue-gradient-interactive {
-    background: linear-gradient(180deg, #03b8cb 0%, #0040d9 100%);
-  }
-
-  .bg-blue-gradient-interactive:hover {
-    background: linear-gradient(180deg, #05e7ff 0%, #044eff 100%);
-  }
-
-  .bg-blue-gradient-active {
-    background:
-      linear-gradient(180deg, #03b8cb 0%, #0040d9 100%),
-      linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2));
-  }
-
-  .bg-blue-gradient-hover {
-    background: linear-gradient(180deg, #05e7ff 0%, #044eff 100%);
-  }
-
-  .font-rubik {
-    font-family: var(--font-rubik);
-  }
-
-  .font-londrina {
-    font-family: var(--font-londrina);
-  }
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
 }
 
-@layer base {
-  html,
-  body {
-    height: 100%;
-    background-color: #01060a;
-    background-image: url('./assets/bg.png');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-  }
-
-  body {
-    color: var(--color-white) !important;
-    min-height: 100vh;
-    font-size: 16px;
-    font-weight: 600;
-    font-family: var(--font-rubik);
-    margin: 0;
-    padding: 0;
-    width: 100%;
-  }
-
-  #root {
-    max-width: 1380px;
-    min-height: 100vh;
-    margin: 0 auto;
-    width: 100%;
-  }
-}
-
-@layer base {
-  /* Предотвращаем сдвиг контента при открытии модальных окон */
-  body[style*='overflow: hidden'] {
-    padding-right: 0 !important;
-  }
-
-  input::placeholder {
-    color: var(--color-white) !important;
-    opacity: 0.5 !important;
-  }
-
-  /* Кастомные стили скролла */
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: #13578d #031726;
-  }
-
-  *::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  *::-webkit-scrollbar-track {
-    background: #031726;
-    border-radius: 10px;
-  }
-
-  *::-webkit-scrollbar-thumb {
-    background: #13578d;
-    border-radius: 10px;
-    border: 2px solid #031726;
-  }
-
-  *::-webkit-scrollbar-thumb:hover {
-    background: #0c548e;
-  }
+#root {
+  min-height: 100vh;
 }

@@ -1,0 +1,83 @@
+@use '@/styles/colors' as colors;
+
+.selectWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  &.fullWidth {
+    width: 100%;
+  }
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: colors.$text-primary;
+}
+
+.selectContainer {
+  position: relative;
+  border: 1px solid colors.$border;
+  border-radius: 8px;
+  background-color: colors.$background;
+  transition: all 0.2s ease-in-out;
+
+  &:focus-within {
+    border-color: colors.$primary;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.1);
+  }
+
+  &.error {
+    border-color: colors.$error;
+
+    &:focus-within {
+      box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+    }
+  }
+}
+
+.select {
+  width: 100%;
+  padding: 0.5rem 2.5rem 0.5rem 0.75rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: colors.$text-primary;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  option {
+    color: colors.$text-primary;
+    background-color: colors.$background;
+  }
+}
+
+.arrow {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: colors.$text-muted;
+  font-size: 0.75rem;
+}
+
+.helperText {
+  font-size: 0.875rem;
+  color: colors.$text-secondary;
+
+  &.error {
+    color: colors.$error;
+  }
+}
+

@@ -1,0 +1,3686 @@
+{
+  "address": "Kormk2ApdocHHWLG6JLCp4RHpYCjCJWyv2Xc3mHFkbh",
+  "metadata": {
+    "name": "korm",
+    "version": "0.2.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "abort_pipeline",
+      "discriminator": [
+        132,
+        195,
+        117,
+        194,
+        11,
+        126,
+        207,
+        165
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "pipeline",
+          "writable": true
+        },
+        {
+          "name": "curator",
+          "writable": true
+        },
+        {
+          "name": "pool_liquidity_vault",
+          "docs": [
+            "Pool's liquidity vault PDA"
+          ],
+          "writable": true
+        },
+        {
+          "name": "reserve_liquidity_vault",
+          "docs": [
+            "Reserve's liquidity vault PDA"
+          ],
+          "writable": true
+        },
+        {
+          "name": "korm_authority",
+          "docs": [
+            "Korm authority PDA"
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  111,
+                  114,
+                  109
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "docs": [
+            "Token program for token transfers"
+          ],
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "authority",
+          "docs": [
+            "Authority must be pools_authority from the Curator account"
+          ],
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "add_reserve",
+      "discriminator": [
+        66,
+        42,
+        24,
+        196,
+        121,
+        209,
+        192,
+        243
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "curator",
+          "writable": true
+        },
+        {
+          "name": "asset_a_mint",
+          "docs": [
+            "Asset A mint (adapter's first asset)"
+          ]
+        },
+        {
+          "name": "asset_b_mint",
+          "docs": [
+            "Asset B mint (adapter's second asset)"
+          ]
+        },
+        {
+          "name": "liquidity_mint",
+          "docs": [
+            "Liquidity mint - must match pool.base_mint"
+          ]
+        },
+        {
+          "name": "asset_a_vault",
+          "docs": [
+            "Asset A vault PDA (created)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "asset_b_vault",
+          "docs": [
+            "Asset B vault PDA (created)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "reserve_liquidity_vault",
+          "docs": [
+            "Reserve Liquidity vault PDA (created)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "korm_authority",
+          "docs": [
+            "Korm authority PDA (for initializing vaults with correct authority)"
+          ]
+        },
+        {
+          "name": "authority",
+          "docs": [
+            "Authority must be pools_authority from the Curator account"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "token_program_2022",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "ReserveParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "advance_pipeline",
+      "discriminator": [
+        70,
+        125,
+        33,
+        135,
+        139,
+        123,
+        151,
+        54
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "pipeline",
+          "writable": true
+        },
+        {
+          "name": "pool_liquidity_vault",
+          "docs": [
+            "Pool's liquidity vault PDA"
+          ],
+          "writable": true
+        },
+        {
+          "name": "reserve_liquidity_vault",
+          "docs": [
+            "Reserve's liquidity vault PDA"
+          ],
+          "writable": true
+        },
+        {
+          "name": "reserve_asset_a_vault",
+          "docs": [
+            "Reserve's asset A vault PDA"
+          ],
+          "writable": true
+        },
+        {
+          "name": "reserve_asset_b_vault",
+          "docs": [
+            "Reserve's asset B vault PDA"
+          ],
+          "writable": true
+        },
+        {
+          "name": "position",
+          "docs": [
+            "Reserve's position account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "korm_authority",
+          "docs": [
+            "Korm authority PDA"
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  111,
+                  114,
+                  109
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "adapter_common_state",
+          "docs": [
+            "Adapter common state account for the step's adapter",
+            "Mutable: adapter may modify this account (e.g., update exchange rates)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "adapter_specialized_state",
+          "docs": [
+            "Adapter specialized state account for the step's adapter",
+            "Mutable: adapter may modify this account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "adapter_program",
+          "docs": [
+            "Adapter program account for the step's adapter"
+          ]
+        },
+        {
+          "name": "token_program",
+          "docs": [
+            "Token program for token transfers"
+          ],
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "token_program_2022",
+          "docs": [
+            "Token program 2022 (if needed)"
+          ],
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "alter_curator",
+      "discriminator": [
+        249,
+        120,
+        27,
+        65,
+        15,
+        232,
+        213,
+        125
+      ],
+      "accounts": [
+        {
+          "name": "curator",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "CuratorParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "alter_korm_config",
+      "discriminator": [
+        226,
+        251,
+        129,
+        27,
+        198,
+        156,
+        62,
+        89
+      ],
+      "accounts": [
+        {
+          "name": "korm_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  111,
+                  114,
+                  109,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "KormConfigParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "alter_pool",
+      "discriminator": [
+        37,
+        165,
+        210,
+        31,
+        232,
+        112,
+        193,
+        165
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "curator",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "PoolParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "alter_reserve",
+      "discriminator": [
+        226,
+        221,
+        233,
+        154,
+        148,
+        95,
+        224,
+        207
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "curator",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "docs": [
+            "Authority must be pools_authority from the Curator account"
+          ],
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "reserve_index",
+          "type": "u8"
+        },
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "AlterReserveParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "claim_liquidity",
+      "discriminator": [
+        251,
+        128,
+        63,
+        153,
+        183,
+        229,
+        5,
+        185
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "docs": [
+            "Pool account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "withdraw_queue",
+          "docs": [
+            "Withdraw queue account for the user tier (validated against pool's queue addresses)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "withdraw_request",
+          "docs": [
+            "Withdraw request account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "lp_escrow",
+          "docs": [
+            "LP escrow token account (PDA) holding LP tokens"
+          ],
+          "writable": true
+        },
+        {
+          "name": "lp_mint",
+          "docs": [
+            "LP token mint for the user tier"
+          ],
+          "writable": true
+        },
+        {
+          "name": "liquidity_vault",
+          "docs": [
+            "Liquidity vault PDA for the pool"
+          ],
+          "writable": true
+        },
+        {
+          "name": "destination_wallet",
+          "docs": [
+            "Destination wallet to send funds to"
+          ],
+          "writable": true
+        },
+        {
+          "name": "user_authority",
+          "docs": [
+            "User authority signing the claim (must be owner if allow_auto_claim = 0)"
+          ],
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "docs": [
+            "System program for account operations"
+          ],
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "token_program",
+          "docs": [
+            "Token program for LP token operations"
+          ],
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "token_program_2022",
+          "docs": [
+            "Token program 2022 for LP token operations (if needed)"
+          ],
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "korm_authority",
+          "docs": [
+            "Korm authority PDA"
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  111,
+                  114,
+                  109
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_curator",
+      "discriminator": [
+        239,
+        178,
+        93,
+        184,
+        88,
+        27,
+        201,
+        122
+      ],
+      "accounts": [
+        {
+          "name": "curator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "korm_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  111,
+                  114,
+                  109,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "CuratorParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "create_korm_config",
+      "discriminator": [
+        7,
+        18,
+        46,
+        20,
+        77,
+        58,
+        176,
+        204
+      ],
+      "accounts": [
+        {
+          "name": "korm_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  111,
+                  114,
+                  109,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "KormConfigParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "create_pipeline",
+      "discriminator": [
+        2,
+        163,
+        168,
+        112,
+        105,
+        112,
+        10,
+        96
+      ],
+      "accounts": [
+        {
+          "name": "pipeline",
+          "docs": [
+            "Pipeline account - will be initialized with pool.next_pipeline_id"
+          ],
+          "writable": true
+        },
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "curator",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "docs": [
+            "Authority must be pools_authority from the Curator account"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "reserve_idx",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "create_pool",
+      "discriminator": [
+        233,
+        146,
+        209,
+        142,
+        207,
+        104,
+        64,
+        188
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "docs": [
+            "Pool account - must be created externally before calling this instruction"
+          ],
+          "writable": true
+        },
+        {
+          "name": "curator",
+          "writable": true
+        },
+        {
+          "name": "base_mint"
+        },
+        {
+          "name": "liquidity_vault",
+          "docs": [
+            "Liquidity vault PDA - will be created and initialized as SPL token account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "farmers_lp_mint",
+          "docs": [
+            "Point Farmers LP mint - will be created and initialized"
+          ],
+          "writable": true
+        },
+        {
+          "name": "senior_lp_mint",
+          "docs": [
+            "Senior LP mint - will be created and initialized"
+          ],
+          "writable": true
+        },
+        {
+          "name": "point_farmers_queue",
+          "docs": [
+            "Point Farmers withdraw queue - will be initialized"
+          ],
+          "writable": true
+        },
+        {
+          "name": "senior_queue",
+          "docs": [
+            "Senior withdraw queue - will be initialized"
+          ],
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "token_program_2022",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        },
+        {
+          "name": "korm_authority",
+          "docs": [
+            "Korm authority PDA"
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  111,
+                  114,
+                  109
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "PoolParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "create_position",
+      "discriminator": [
+        48,
+        215,
+        197,
+        153,
+        96,
+        203,
+        180,
+        133
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "curator",
+          "writable": true
+        },
+        {
+          "name": "position",
+          "docs": [
+            "Position account to be created by the adapter"
+          ],
+          "writable": true
+        },
+        {
+          "name": "korm_authority",
+          "docs": [
+            "Korm authority PDA"
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  111,
+                  114,
+                  109
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "adapter_common_state",
+          "docs": [
+            "Adapter common state account"
+          ]
+        },
+        {
+          "name": "adapter_specialized_state",
+          "docs": [
+            "Adapter specialized state account"
+          ]
+        },
+        {
+          "name": "adapter_program",
+          "docs": [
+            "Adapter program account for CPI call"
+          ]
+        },
+        {
+          "name": "authority",
+          "docs": [
+            "Authority must be pools_authority from the Curator account"
+          ],
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "reserve_idx",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "delete_account",
+      "discriminator": [
+        124,
+        6,
+        214,
+        255,
+        144,
+        7,
+        159,
+        251
+      ],
+      "accounts": [
+        {
+          "name": "korm_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  111,
+                  114,
+                  109,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "account_to_delete",
+          "docs": [
+            "Account to delete (must be owned by Korm program)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "docs": [
+            "Authority must be KormConfig owner"
+          ],
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "account_to_delete",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "delete_pool",
+      "discriminator": [
+        151,
+        241,
+        48,
+        90,
+        64,
+        43,
+        125,
+        51
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "docs": [
+            "Pool account to delete"
+          ],
+          "writable": true
+        },
+        {
+          "name": "curator",
+          "writable": true
+        },
+        {
+          "name": "liquidity_vault",
+          "docs": [
+            "Liquidity vault PDA - must not exist or be empty"
+          ]
+        },
+        {
+          "name": "point_farmers_queue",
+          "docs": [
+            "Point Farmers withdraw queue account (always exists)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "senior_queue",
+          "docs": [
+            "Senior withdraw queue account (always exists)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "senior_performance",
+          "docs": [
+            "Senior performance history account (always exists, but may be default if not initialized)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "docs": [
+            "Authority must be pools_authority from the Curator account"
+          ],
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "delete_reserve",
+      "discriminator": [
+        96,
+        162,
+        70,
+        134,
+        233,
+        187,
+        15,
+        88
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "curator",
+          "writable": true
+        },
+        {
+          "name": "asset_a_vault",
+          "docs": [
+            "Asset A vault PDA - must have zero balance to delete the reserve"
+          ]
+        },
+        {
+          "name": "asset_b_vault",
+          "docs": [
+            "Asset B vault PDA - must have zero balance to delete the reserve (if asset_b_mint is set)"
+          ]
+        },
+        {
+          "name": "reserve_liquidity_vault",
+          "docs": [
+            "Reserve liquidity vault PDA - must have zero balance to delete the reserve"
+          ]
+        },
+        {
+          "name": "adapter_common_state",
+          "docs": [
+            "Adapter common state for the main adapter (idx 0) - used to check position_net_value"
+          ]
+        },
+        {
+          "name": "authority",
+          "docs": [
+            "Authority must be pools_authority from the Curator account"
+          ],
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "reserve_index",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "delete_withdraw_request",
+      "discriminator": [
+        87,
+        74,
+        173,
+        249,
+        174,
+        202,
+        143,
+        107
+      ],
+      "accounts": [
+        {
+          "name": "withdraw_queue",
+          "docs": [
+            "Withdraw queue account for the user tier"
+          ],
+          "writable": true
+        },
+        {
+          "name": "withdraw_request",
+          "docs": [
+            "Withdraw request account to delete"
+          ],
+          "writable": true
+        },
+        {
+          "name": "user_authority",
+          "docs": [
+            "User authority who owns the withdraw request (must be signer)"
+          ],
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "deposit",
+      "discriminator": [
+        242,
+        35,
+        198,
+        137,
+        82,
+        225,
+        242,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "docs": [
+            "Pool account to deposit into"
+          ],
+          "writable": true
+        },
+        {
+          "name": "liquidity_vault",
+          "docs": [
+            "Liquidity vault PDA for the pool"
+          ],
+          "writable": true
+        },
+        {
+          "name": "source_wallet",
+          "docs": [
+            "User's source token account (base mint)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "destination_wallet",
+          "docs": [
+            "User's destination LP token account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "reserve_asset_a_vault",
+          "docs": [
+            "Reserve asset A vault"
+          ],
+          "writable": true
+        },
+        {
+          "name": "base_mint",
+          "docs": [
+            "Base mint (source token mint)"
+          ]
+        },
+        {
+          "name": "lp_mint",
+          "docs": [
+            "LP token mint for the pool"
+          ],
+          "writable": true
+        },
+        {
+          "name": "user_authority",
+          "docs": [
+            "User authority signing the deposit"
+          ],
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "docs": [
+            "System program for potential account operations"
+          ],
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "token_program",
+          "docs": [
+            "Token program for LP token operations"
+          ],
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "token_program_2022",
+          "docs": [
+            "Token program 2022 for LP token operations (if needed)"
+          ],
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "korm_authority",
+          "docs": [
+            "Korm authority PDA"
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  111,
+                  114,
+                  109
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "user_tier",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "init_performance_history",
+      "discriminator": [
+        164,
+        209,
+        38,
+        227,
+        76,
+        32,
+        151,
+        42
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "curator",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "performance_history",
+          "docs": [
+            "Performance history account created by krm with keypair, will be initialized with load_init()"
+          ],
+          "writable": true
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "user_tier",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "initialize",
+      "discriminator": [
+        175,
+        175,
+        109,
+        31,
+        13,
+        152,
+        155,
+        237
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "instant_withdraw",
+      "discriminator": [
+        171,
+        49,
+        145,
+        176,
+        48,
+        101,
+        112,
+        162
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "docs": [
+            "Pool account to withdraw from"
+          ],
+          "writable": true
+        },
+        {
+          "name": "liquidity_vault",
+          "docs": [
+            "Liquidity vault PDA for the pool"
+          ],
+          "writable": true
+        },
+        {
+          "name": "source_wallet",
+          "docs": [
+            "User's source LP token account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "destination_wallet",
+          "docs": [
+            "User's destination token account (base mint)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "lp_mint",
+          "docs": [
+            "LP token mint for the user tier"
+          ],
+          "writable": true
+        },
+        {
+          "name": "user_authority",
+          "docs": [
+            "User authority signing the withdraw"
+          ],
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "docs": [
+            "System program for potential account operations"
+          ],
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "token_program",
+          "docs": [
+            "Token program for LP token operations"
+          ],
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "token_program_2022",
+          "docs": [
+            "Token program 2022 for LP token operations (if needed)"
+          ],
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "korm_authority",
+          "docs": [
+            "Korm authority PDA"
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  111,
+                  114,
+                  109
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "lp_token_amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "make_performance_snapshot",
+      "discriminator": [
+        236,
+        46,
+        12,
+        127,
+        63,
+        29,
+        79,
+        93
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "docs": [
+            "Remaining accounts: Performance history accounts (one per configured tier)"
+          ],
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "refresh",
+      "discriminator": [
+        170,
+        155,
+        22,
+        254,
+        147,
+        181,
+        49,
+        161
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "docs": [
+            "The pool whose NAV and LP rates we are updating"
+          ],
+          "writable": true
+        },
+        {
+          "name": "korm_config",
+          "docs": [
+            "KormConfig account for protocol fee rates"
+          ]
+        },
+        {
+          "name": "liquidity_vault",
+          "docs": [
+            "Pool's liquidity vault PDA"
+          ]
+        },
+        {
+          "name": "system_program",
+          "docs": [
+            "Remaining accounts may include all Reserves for mark-to-market valuation",
+            "Format: [adapter_common_state_0, asset_vault_0, adapter_common_state_1, asset_vault_1, ...]",
+            "Only active reserves should be included"
+          ],
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "request_withdraw",
+      "discriminator": [
+        137,
+        95,
+        187,
+        96,
+        250,
+        138,
+        31,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "docs": [
+            "Pool account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "withdraw_queue",
+          "docs": [
+            "Withdraw queue account for the user tier (validated against pool's queue addresses)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "source_wallet",
+          "docs": [
+            "User's source LP token account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "target_wallet",
+          "docs": [
+            "Target wallet to send funds to when request is fulfilled"
+          ]
+        },
+        {
+          "name": "lp_mint",
+          "docs": [
+            "LP token mint for the user tier"
+          ]
+        },
+        {
+          "name": "withdraw_request",
+          "docs": [
+            "Withdraw request account (PDA)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "lp_escrow",
+          "docs": [
+            "LP escrow token account (PDA) to hold LP tokens"
+          ],
+          "writable": true
+        },
+        {
+          "name": "user_authority",
+          "docs": [
+            "User authority signing the withdraw request"
+          ],
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "docs": [
+            "System program for account creation"
+          ],
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "token_program",
+          "docs": [
+            "Token program for LP token operations"
+          ],
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "token_program_2022",
+          "docs": [
+            "Token program 2022 for LP token operations (if needed)"
+          ],
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "rent",
+          "docs": [
+            "Rent sysvar"
+          ],
+          "address": "SysvarRent111111111111111111111111111111111"
+        },
+        {
+          "name": "korm_authority",
+          "docs": [
+            "Korm authority PDA"
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  111,
+                  114,
+                  109
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "lp_tokens_amount",
+          "type": "u64"
+        },
+        {
+          "name": "allow_auto_claim",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "set_junior_tier",
+      "discriminator": [
+        21,
+        94,
+        105,
+        169,
+        144,
+        88,
+        121,
+        51
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "curator",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "withdraw_queue",
+          "docs": [
+            "Withdraw queue account (only validated when tier has zero lp_supply)",
+            "When changing existing tier (lp_supply > 0), this should be the pool account (second time)"
+          ]
+        },
+        {
+          "name": "performance_history",
+          "docs": [
+            "Performance history account (only validated when tier has zero lp_supply)",
+            "When changing existing tier (lp_supply > 0), this should be the pool account (third time)"
+          ]
+        },
+        {
+          "name": "junior_lp_mint",
+          "docs": [
+            "Junior LP mint - will be created and initialized (only when tier has zero lp_supply)",
+            "When changing existing tier (lp_supply > 0), this should be the pool account (fourth time)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "tier_idx",
+          "type": "u8"
+        },
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "JuniorUserTierParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "set_step",
+      "discriminator": [
+        34,
+        98,
+        36,
+        122,
+        96,
+        133,
+        242,
+        181
+      ],
+      "accounts": [
+        {
+          "name": "pipeline",
+          "writable": true
+        },
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "curator",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "docs": [
+            "Authority must be pools_authority from the Curator account"
+          ],
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "step_idx",
+          "type": "u8"
+        },
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "StepParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "transfer_curator_ownership",
+      "discriminator": [
+        63,
+        245,
+        54,
+        1,
+        164,
+        110,
+        183,
+        225
+      ],
+      "accounts": [
+        {
+          "name": "curator",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "new_owner",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "transfer_korm_config_ownership",
+      "discriminator": [
+        150,
+        113,
+        155,
+        45,
+        189,
+        10,
+        250,
+        10
+      ],
+      "accounts": [
+        {
+          "name": "korm_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  111,
+                  114,
+                  109,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "new_owner",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "discriminator": [
+        118,
+        65,
+        195,
+        198,
+        129,
+        216,
+        252,
+        192
+      ],
+      "accounts": [],
+      "args": [
+        {
+          "name": "no_error",
+          "type": "bool"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Curator",
+      "discriminator": [
+        126,
+        235,
+        162,
+        20,
+        21,
+        83,
+        244,
+        236
+      ]
+    },
+    {
+      "name": "KormConfig",
+      "discriminator": [
+        116,
+        58,
+        37,
+        31,
+        187,
+        251,
+        34,
+        82
+      ]
+    },
+    {
+      "name": "PerformanceHistory",
+      "discriminator": [
+        244,
+        111,
+        237,
+        4,
+        112,
+        212,
+        234,
+        47
+      ]
+    },
+    {
+      "name": "Pipeline",
+      "discriminator": [
+        30,
+        82,
+        16,
+        218,
+        196,
+        77,
+        115,
+        224
+      ]
+    },
+    {
+      "name": "Pool",
+      "discriminator": [
+        241,
+        154,
+        109,
+        4,
+        17,
+        177,
+        109,
+        188
+      ]
+    },
+    {
+      "name": "Queue",
+      "discriminator": [
+        204,
+        167,
+        6,
+        247,
+        20,
+        33,
+        2,
+        188
+      ]
+    },
+    {
+      "name": "WithdrawRequest",
+      "discriminator": [
+        186,
+        239,
+        174,
+        191,
+        189,
+        13,
+        47,
+        196
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidFeeRate",
+      "msg": "Invalid fee rate: must be between 0 and 10000 basis points (100%)"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidFeesAuthority",
+      "msg": "Invalid fees authority: cannot be default/zero pubkey"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidTimelock",
+      "msg": "Invalid timelock: must be between 1 second and 1 year"
+    },
+    {
+      "code": 6003,
+      "name": "InvalidKormConfigAddress",
+      "msg": "Invalid KormConfig address: must match the hardcoded address"
+    },
+    {
+      "code": 6004,
+      "name": "UnauthorizedAccess",
+      "msg": "Unauthorized: improper authority used for the operation"
+    },
+    {
+      "code": 6005,
+      "name": "InvalidMintAccount",
+      "msg": "Invalid mint account: must be SPL Token or SPL Token 2022 mint"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidTokenAccount",
+      "msg": "Invalid token account: must be SPL Token or SPL Token 2022 account"
+    },
+    {
+      "code": 6007,
+      "name": "InvalidConfiguration",
+      "msg": "Invalid configuration: adapter state validation failed"
+    },
+    {
+      "code": 6008,
+      "name": "InvalidAmount",
+      "msg": "Invalid amount: must be greater than 0"
+    },
+    {
+      "code": 6009,
+      "name": "InvalidMint",
+      "msg": "Invalid mint: does not match adapter configuration"
+    },
+    {
+      "code": 6010,
+      "name": "MathLogicError",
+      "msg": "Logical constraint violation"
+    },
+    {
+      "code": 6011,
+      "name": "ExchangeRateStale",
+      "msg": "Exchange rate is stale"
+    },
+    {
+      "code": 6012,
+      "name": "AdapterCommonStateMismatch",
+      "msg": "Adapter common state does not match reserve"
+    },
+    {
+      "code": 6013,
+      "name": "InvalidAssetVaultPda",
+      "msg": "Asset vault account is not a valid PDA for this reserve"
+    },
+    {
+      "code": 6014,
+      "name": "InvalidLiquidityVaultPda",
+      "msg": "Liquidity vault account is not a valid PDA for this pool"
+    },
+    {
+      "code": 6015,
+      "name": "InvalidJuniorTierIndex",
+      "msg": "Junior tier index is out of bounds"
+    },
+    {
+      "code": 6016,
+      "name": "InvalidJuniorTier",
+      "msg": "Junior tier is not initialized"
+    },
+    {
+      "code": 6017,
+      "name": "InvalidAccountNumber",
+      "msg": "Invalid account number"
+    },
+    {
+      "code": 6018,
+      "name": "SourceBalanceChangeMismatch",
+      "msg": "Source balance change mismatch"
+    },
+    {
+      "code": 6019,
+      "name": "DestinationBalanceChangeMismatch",
+      "msg": "Destination balance change mismatch"
+    },
+    {
+      "code": 6020,
+      "name": "LiquidReserveExpected",
+      "msg": "Liquid Reserve is expected"
+    },
+    {
+      "code": 6021,
+      "name": "PipelineFull",
+      "msg": "Pipeline has reached the maximum number of operations."
+    },
+    {
+      "code": 6022,
+      "name": "PipelineFailed",
+      "msg": "Pipeline execution has failed."
+    },
+    {
+      "code": 6023,
+      "name": "QueueOperationFailed",
+      "msg": "Queue operation failed"
+    },
+    {
+      "code": 6024,
+      "name": "AlreadyInitialized",
+      "msg": "Account / object already initialized"
+    },
+    {
+      "code": 6025,
+      "name": "InstantWithdrawNotAvailableForJunior",
+      "msg": "Instant withdraw is not available for Junior tier"
+    },
+    {
+      "code": 6026,
+      "name": "InvalidUserTierForWithdraw",
+      "msg": "Invalid user tier for instant withdraw"
+    },
+    {
+      "code": 6027,
+      "name": "InvalidWithdrawReserveIndex",
+      "msg": "Invalid default withdraw reserve index"
+    },
+    {
+      "code": 6028,
+      "name": "WithdrawReserveNotActive",
+      "msg": "Default withdraw reserve is not active"
+    },
+    {
+      "code": 6029,
+      "name": "AdapterNotWhitelisted",
+      "msg": "Adapter accounts do not match any whitelisted adapter in the reserve"
+    },
+    {
+      "code": 6030,
+      "name": "WithdrawRequestNotDeletable",
+      "msg": "Withdraw request can only be deleted when in NEW status"
+    },
+    {
+      "code": 6031,
+      "name": "WithdrawRequestNotMature",
+      "msg": "Withdraw request not yet mature: maturity timestamp not reached"
+    },
+    {
+      "code": 6032,
+      "name": "OperationCanNotBePerformed",
+      "msg": "Operation cannot be performed"
+    },
+    {
+      "code": 6033,
+      "name": "AccountDeserializationFailed",
+      "msg": "Account deserialization failed"
+    },
+    {
+      "code": 6034,
+      "name": "AdapterCommonStateWrongOwner",
+      "msg": "Adapter common state account is owned by wrong program"
+    },
+    {
+      "code": 6035,
+      "name": "AdapterCommonStateBorrowFailed",
+      "msg": "Failed to borrow adapter common state account data"
+    },
+    {
+      "code": 6036,
+      "name": "AdapterCommonStateSizeMismatch",
+      "msg": "Adapter common state account data size mismatch: account too small"
+    },
+    {
+      "code": 6037,
+      "name": "AdapterCommonStateDeserializationFailed",
+      "msg": "Adapter common state deserialization failed: alignment or data corruption"
+    },
+    {
+      "code": 6038,
+      "name": "AdapterCommonStateAlignmentError",
+      "msg": "Adapter common state alignment error: data not properly aligned for mutable access"
+    },
+    {
+      "code": 6039,
+      "name": "PipelineNextActionTimeNotReached",
+      "msg": "Pipeline next_action_time is in the future: cannot execute step yet"
+    },
+    {
+      "code": 6040,
+      "name": "Unimplemented",
+      "msg": "Operation is not implemented"
+    },
+    {
+      "code": 6041,
+      "name": "JuniorTierLpSupplyNotZero",
+      "msg": "Cannot change withdraw_lock_sec for junior tier with non-zero lp_supply"
+    }
+  ],
+  "types": [
+    {
+      "name": "AdapterInstance",
+      "docs": [
+        "Precisely defines Venue adapter and its exact instance (configuration)."
+      ],
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "adapter",
+            "type": "pubkey"
+          },
+          {
+            "name": "adapter_common_state",
+            "type": "pubkey"
+          },
+          {
+            "name": "adapter_specialized_state",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AlterReserveParams",
+      "docs": [
+        "Parameters for altering a Reserve entry. This is passed to AlterReserve IX."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "max_a_pct_change_per_day",
+            "docs": [
+              "Max percentage change per day for asset A exchange rate.",
+              "0 means no change is allowed, u16::MAX means any change is allowed."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "max_b_pct_change_per_day",
+            "docs": [
+              "Max percentage change per day for asset B exchange rate.",
+              "0 means no change is allowed, u16::MAX means any change is allowed."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "max_position_net_value_pct_change_per_day",
+            "docs": [
+              "Max percentage change per day for position net value.",
+              "0 means no change is allowed, u8::MAX means any change is allowed."
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AmountKind",
+      "docs": [
+        "Encodes one of the standard Korm's SPL token accounts to be used in the particular step."
+      ],
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          "u8"
+        ]
+      }
+    },
+    {
+      "name": "Curator",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "owner",
+            "docs": [
+              "Authority who can change this Curator account"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "pools_authority",
+            "docs": [
+              "Authority who can create Pools, Reserves and configure them."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "fees_authority",
+            "docs": [
+              "This is main wallet address (SOL holding, system program owned) who allowed to claim",
+              "Curator's performance fees."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": {
+              "array": [
+                "u8",
+                128
+              ]
+            }
+          },
+          {
+            "name": "logo_url",
+            "type": {
+              "array": [
+                "u8",
+                128
+              ]
+            }
+          },
+          {
+            "name": "website_url",
+            "type": {
+              "array": [
+                "u8",
+                128
+              ]
+            }
+          },
+          {
+            "name": "_padding",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CuratorParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "docs": [
+              "Owner of the Curator account. Can change the account."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "fees_authority",
+            "docs": [
+              "Authority who can claim fees"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "pools_authority",
+            "docs": [
+              "Authority who can create Pools, Reserves and configure them."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": {
+              "array": [
+                "u8",
+                128
+              ]
+            }
+          },
+          {
+            "name": "logo_url",
+            "type": {
+              "array": [
+                "u8",
+                128
+              ]
+            }
+          },
+          {
+            "name": "website_url",
+            "type": {
+              "array": [
+                "u8",
+                128
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ExchangeRate",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "u64"
+          },
+          {
+            "name": "rate",
+            "docs": [
+              "Exchange rate: represents how many base currency tokens one LP token is worth.",
+              "Formula: rate = total_liquidity / mint_total_supply",
+              "Meaning: 1 LP token = rate base tokens",
+              "Example: if rate = 1.166, then 1 LP token = 1.166 base tokens",
+              "To convert LP to base: multiply (LP_amount * rate = base_amount)",
+              "To convert base to LP: divide (base_amount / rate = LP_amount)"
+            ],
+            "type": "i128"
+          }
+        ]
+      }
+    },
+    {
+      "name": "JuniorUserTier",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "name",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "alpha",
+            "type": "i128"
+          },
+          {
+            "name": "withdraw_lock_sec",
+            "type": "u64"
+          },
+          {
+            "name": "lp_supply",
+            "type": "u64"
+          },
+          {
+            "name": "nav",
+            "type": "i128"
+          },
+          {
+            "name": "performance",
+            "docs": [
+              "Performance history account for this Junior tier (not PDA, created with keypair)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "withdraw_queue",
+            "docs": [
+              "Withdraw queue account for this Junior tier (not PDA, created with keypair)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "visible",
+            "type": "u8"
+          },
+          {
+            "name": "_padding",
+            "type": {
+              "array": [
+                "u8",
+                31
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "JuniorUserTierParams",
+      "docs": [
+        "Parameters for creating a new Junior user tier"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "name",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "alpha",
+            "type": "i128"
+          },
+          {
+            "name": "withdraw_lock_sec",
+            "type": "u32"
+          },
+          {
+            "name": "visible",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "KormConfig",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "docs": [
+              "Owner authority who can change this account"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "fees_authority",
+            "docs": [
+              "This is main wallet address (SOL holding, system program owned) who allowed to claim",
+              "Korm performance fees. Also ATA accounts of this authority are used as fee receivers",
+              "for borrow fees."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "new_reserve_timelock",
+            "docs": [
+              "Amount of time to pass since creation of new reserve till new reserve becomes effective in the Pool."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "performance_fee_rate_bps",
+            "docs": [
+              "Percentage of (any) pool's interest which will be paid to Korm as performance fee"
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "_padding",
+            "type": {
+              "array": [
+                "u8",
+                128
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "KormConfigParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "performance_fee_rate_bps",
+            "type": "u32"
+          },
+          {
+            "name": "fees_authority",
+            "docs": [
+              "This is main wallet address (SOL holding, system program owned) who allowed to claim",
+              "Korm performance fees."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "new_reserve_timelock",
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PerformanceHistory",
+      "docs": [
+        "PerformanceHistory is a circular buffer that stores PerformanceSnapshot records.",
+        "Similar to Queue structure with a header followed by data entries."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "next_idx",
+            "docs": [
+              "Index of the next entry to be written (ring buffer head)"
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "count",
+            "docs": [
+              "Number of entries currently stored"
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "capacity",
+            "docs": [
+              "Maximum capacity of the buffer"
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "_padding",
+            "docs": [
+              "Padding to align snapshots array to 8-byte boundary"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                4
+              ]
+            }
+          },
+          {
+            "name": "snapshots",
+            "docs": [
+              "Circular buffer storage for PerformanceSnapshot records",
+              "Note: Using manual Pod/Zeroable impls due to large array size"
+            ],
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "PerformanceSnapshot"
+                  }
+                },
+                1024
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PerformanceSnapshot",
+      "docs": [
+        "Performance snapshot record"
+      ],
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "timestamp",
+            "docs": [
+              "Timestamp when the snapshot was taken"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "slot",
+            "docs": [
+              "Solana slot when the snapshot was taken (for precise blockchain timing)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "nav",
+            "docs": [
+              "NAV in base tokens (lamports)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "lp_supply",
+            "docs": [
+              "LP supply in LP tokens (lamports)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "lp_price",
+            "docs": [
+              "LP price (i128 for precision) - must be 16-byte aligned"
+            ],
+            "type": "i128"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pipeline",
+      "docs": [
+        "Pipeline is a sequence of atomic (can be executed in one TX) steps that are executed in order.",
+        "Each step is executed by an adapter. And it could be different adapter",
+        "for each step.",
+        "Step can NOT be prolonged in time. If we find some operation in external Venue which requires",
+        "prolongation - we should split it into multiple steps.",
+        "After successful completion next Step can be started (via next call to advance_pipeline).",
+        "If Step fails, pipeline is failed and no more Steps are started.",
+        "Pipeline runs in context of a particular Reserve.",
+        "Address of Pipeline is PDA from Pool, pipeline_id.",
+        "",
+        "Pipelines and Steps are driven to completion by off chain actor (bot)."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "steps",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "Step"
+                  }
+                },
+                12
+              ]
+            }
+          },
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "current_step",
+            "type": "u8"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "Status"
+              }
+            }
+          },
+          {
+            "name": "reserve_idx",
+            "type": "u8"
+          },
+          {
+            "name": "_padding_align_i64",
+            "type": {
+              "array": [
+                "u8",
+                4
+              ]
+            }
+          },
+          {
+            "name": "next_action_time",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pool",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "visible",
+            "docs": [
+              "When Pool is created it is in non-visible state by default (0). After the pool is fully configured",
+              "(e.g. all planned reserves are created) Curator toggles this field to 1 via AlterPool IX.",
+              "When Pool is not visible - it is not shown in UI."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "base_mint_decimals",
+            "docs": [
+              "Decimals of the base mint (cached for efficiency)"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "mode",
+            "docs": [
+              "Mode of the pool (0 - normal, 1 - paused)"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "default_deposit_reserve",
+            "docs": [
+              "Default Reserve idx to use on deposits().",
+              "When set to DEFAULT_RESERVE_NOT_SET deposited money goes in to the Pool's liquidity vault."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "default_withdraw_reserve",
+            "docs": [
+              "Default Reserve idx to use on withdraw().",
+              "When set to DEFAULT_RESERVE_NOT_SET withdraw goes from the Pool's liquidity vault."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "_pad_before_name",
+            "docs": [
+              "Padding to align name to 16-byte boundary (for efficiency with large array)"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                10
+              ]
+            }
+          },
+          {
+            "name": "name",
+            "docs": [
+              "Pool name to show in UI"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                128
+              ]
+            }
+          },
+          {
+            "name": "curator",
+            "docs": [
+              "Address of Curator account this pool belongs to. `pools_authority` from the Curator account has rights",
+              "to add and configure new Reserves in the Pool."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "base_mint",
+            "docs": [
+              "Base mint of the pool (currency to receive deposits and get back liquidity)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "junior_tiers",
+            "docs": [
+              "Configuration and live data about Junior tires are grouped here"
+            ],
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "JuniorUserTier"
+                  }
+                },
+                16
+              ]
+            }
+          },
+          {
+            "name": "senior_alpha",
+            "type": "i128"
+          },
+          {
+            "name": "senior_lp_supply",
+            "type": "u64"
+          },
+          {
+            "name": "_pad_before_senior_nav",
+            "docs": [
+              "Padding to align `senior_nav` to 16-byte boundary"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                8
+              ]
+            }
+          },
+          {
+            "name": "senior_nav",
+            "type": "i128"
+          },
+          {
+            "name": "senior_nav_ring",
+            "docs": [
+              "Senior NAV ring buffer"
+            ],
+            "type": {
+              "array": [
+                "i128",
+                32
+              ]
+            }
+          },
+          {
+            "name": "last_senior_snapshot_ts",
+            "type": "i64"
+          },
+          {
+            "name": "senior_snapshot_interval",
+            "type": "i64"
+          },
+          {
+            "name": "snapshots_stored",
+            "type": "u8"
+          },
+          {
+            "name": "next_snapshot_idx",
+            "type": "u8"
+          },
+          {
+            "name": "exclude_latest_m",
+            "type": "u8"
+          },
+          {
+            "name": "_pad_before_farmers_lp_supply",
+            "docs": [
+              "Padding to align farmers_lp_supply to 16-byte boundary"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                21
+              ]
+            }
+          },
+          {
+            "name": "farmers_lp_supply",
+            "type": "u64"
+          },
+          {
+            "name": "protocol_fee_hwm_nav",
+            "type": "i128"
+          },
+          {
+            "name": "protocol_accrued_fee",
+            "type": "i128"
+          },
+          {
+            "name": "curator_fee_hwm_nav",
+            "type": "i128"
+          },
+          {
+            "name": "curator_accrued_fee",
+            "type": "i128"
+          },
+          {
+            "name": "curator_fee_receiver",
+            "type": "pubkey"
+          },
+          {
+            "name": "curator_fee_rate_bps",
+            "type": "u64"
+          },
+          {
+            "name": "last_refresh_slot",
+            "type": "u64"
+          },
+          {
+            "name": "last_refresh_timestamp",
+            "type": "u64"
+          },
+          {
+            "name": "ttl_sec",
+            "type": "u64"
+          },
+          {
+            "name": "next_pipeline_id",
+            "type": "u64"
+          },
+          {
+            "name": "next_withdraw_id",
+            "type": "u64"
+          },
+          {
+            "name": "reserves",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "Reserve"
+                  }
+                },
+                16
+              ]
+            }
+          },
+          {
+            "name": "lut",
+            "type": "pubkey"
+          },
+          {
+            "name": "point_farmers_queue",
+            "docs": [
+              "Withdraw queue accounts (not PDAs, created with keypairs)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "senior_queue",
+            "type": "pubkey"
+          },
+          {
+            "name": "senior_performance",
+            "docs": [
+              "Performance history account for Senior tier (not PDA, created with keypair)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "performance_snapshot_period_sec",
+            "docs": [
+              "Period between performance snapshots in seconds. configurable."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "_padding_final",
+            "docs": [
+              "Final padding to ensure struct size is multiple of 16 bytes (required for 16-byte alignment)",
+              "This prevents implicit padding that bytemuck rejects"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                12
+              ]
+            }
+          },
+          {
+            "name": "_for_future_use_0",
+            "type": {
+              "array": [
+                "u8",
+                128
+              ]
+            }
+          },
+          {
+            "name": "_for_future_use_1",
+            "type": {
+              "array": [
+                "u8",
+                128
+              ]
+            }
+          },
+          {
+            "name": "_for_future_use_2",
+            "type": {
+              "array": [
+                "u8",
+                128
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolParams",
+      "docs": [
+        "Used to create a new Pool"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "name",
+            "docs": [
+              "Name of the Pool"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                128
+              ]
+            }
+          },
+          {
+            "name": "visible",
+            "docs": [
+              "When Pool is created it is in non-visible state by default (0). After the pool is fully configured",
+              "(e.g. all planned reserves are created) Curator toggles this field to 1 via AlterPool IX.",
+              "When Pool is not visible - it is not shown in UI."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "mode",
+            "docs": [
+              "Initial mode flags for the pool"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "curator_fee_rate_bps",
+            "type": "u64"
+          },
+          {
+            "name": "curator_fee_receiver",
+            "type": "pubkey"
+          },
+          {
+            "name": "default_deposit_reserve",
+            "docs": [
+              "Default Reserve idx to use on deposits().",
+              "When set to DEFAULT_RESERVE_NOT_SET deposited money goes in to the Pool's liquidity vault."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "default_withdraw_reserve",
+            "docs": [
+              "Default Reserve idx to use on withdraw().",
+              "When set to DEFAULT_RESERVE_NOT_SET withdraw goes from the Pool's liquidity vault."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "ttl_sec",
+            "docs": [
+              "Time-to-live in seconds for exchange rates and position net value.",
+              "Exchange rates older than this value are considered stale."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "lut",
+            "type": "pubkey"
+          },
+          {
+            "name": "senior_alpha",
+            "docs": [
+              "Senior tranche alpha value (used for profit/loss distribution)"
+            ],
+            "type": "i128"
+          },
+          {
+            "name": "performance_snapshot_period_sec",
+            "docs": [
+              "Performance snapshot period in seconds (0 = no automatic snapshots)"
+            ],
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Queue",
+      "docs": [
+        "Queue is a circular buffer that stores Pubkeys pointing to WithdrawRequest accounts.",
+        "The queue is implemented as a zero-copy account with a header containing pointers",
+        "and a byte array for storage."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "head",
+            "docs": [
+              "Index of the first element in the queue"
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "tail",
+            "docs": [
+              "Index where the next element will be inserted"
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "count",
+            "docs": [
+              "Number of elements currently in the queue"
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "capacity",
+            "docs": [
+              "Maximum capacity of the queue"
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "_padding",
+            "docs": [
+              "Padding to align to 8-byte boundary"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                8
+              ]
+            }
+          },
+          {
+            "name": "storage",
+            "docs": [
+              "Circular buffer storage for Pubkeys"
+            ],
+            "type": {
+              "array": [
+                {
+                  "array": [
+                    "u8",
+                    32
+                  ]
+                },
+                1024
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Reserve",
+      "docs": [
+        "Reserves exist as entries in Pool::reserves array and serves as \"counterparties\" for Venue adapters.",
+        "Reserve is used to track the state of the asset and to perform operations on associated adapter.",
+        "Reserve is not configurable. It is created by Curator and cannot be changed.",
+        "When some Reserve becomes obsolete Curator wants to exclude it from the Pool.",
+        "It is possible to do only when all assets in the Reserve are withdrawn (rebalanced to other Reserves).",
+        "For security and tracability all SPL Token accounts (used during operation) are owned",
+        "strictly by Korm program (its main authority). These wallets created same time as Reserve",
+        "added and used for all operation for given reserve. Thus (to have no interference) only one",
+        "running pipeline is allowed for given reserve.",
+        "Pre-configured SPL Wallets are:",
+        "1. RESERVE_LIQUIDITY_VAULT - token account of pool's base mint.",
+        "2. RESERVE_ASSET_A_VAULT - token account of Reserve's asset A mint.",
+        "3. RESERVE_ASSET_B_VAULT - token account of Reserve's asset B mint.",
+        "There also could be Position account (e.g. for Kamino) which is used to track the state",
+        "of the asset and to perform operations on associated adapter.",
+        "",
+        "So totaly there are 4 places where Reserve can store its funds: 3 SPL Token accounts and 1 Position account."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "active",
+            "type": "u8"
+          },
+          {
+            "name": "asset_a_mint_decimals",
+            "docs": [
+              "Reserve support two assets as in many illiquid protocols there are two kinds of their",
+              "tokens: the one (A) without yield but freely exchange on liquidity and",
+              "the other (B) with yield but having timelock for withdrawal."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "asset_b_mint_decimals",
+            "type": "u8"
+          },
+          {
+            "name": "max_position_net_value_pct_change_per_day",
+            "docs": [
+              "Max percentage change per day for position net value.",
+              "0 means no change is allowed, u8::MAX means any change is allowed."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "max_a_pct_change_per_day",
+            "docs": [
+              "Max percentage change per day for asset A and B. When exchange rates we read from",
+              "adapter are changed more than this percentage then we consider it as a wrong",
+              "exchange rate and we don't use it. Curator can configure these values.",
+              "0 value means that no change is allowed.",
+              "u16::MAX value means that any change is allowed."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "max_b_pct_change_per_day",
+            "type": "u16"
+          },
+          {
+            "name": "asset_a_mint",
+            "docs": [
+              "Mints of the assets tokens this reserve can get from its respective external protocol"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "asset_b_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "position",
+            "type": "pubkey"
+          },
+          {
+            "name": "last_position_net_value",
+            "docs": [
+              "When this Reserve has position in Venue then this field caches last known",
+              "position net value in base currency (e.g. lamports)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "adapters",
+            "docs": [
+              "Adapters that are allowed to be used by this Reserve.",
+              "Korm contract perceives adapter idx=0 as the \"main\" adapter. E.g. if Reserve is ment",
+              "to work with Kamino then adapter idx=0 must be Kamino adapter."
+            ],
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "AdapterInstance"
+                  }
+                },
+                4
+              ]
+            }
+          },
+          {
+            "name": "last_asset_a_exchange_rate",
+            "type": {
+              "defined": {
+                "name": "ExchangeRate"
+              }
+            }
+          },
+          {
+            "name": "last_asset_b_exchange_rate",
+            "type": {
+              "defined": {
+                "name": "ExchangeRate"
+              }
+            }
+          },
+          {
+            "name": "last_position_net_value_ts",
+            "docs": [
+              "Timestamp when last_position_net_value was updated."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "_padding0",
+            "type": {
+              "array": [
+                "u8",
+                24
+              ]
+            }
+          },
+          {
+            "name": "_padding1",
+            "type": {
+              "array": [
+                "u8",
+                128
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReserveParams",
+      "docs": [
+        "Used to initialize Reserve entry. This is passed to AddReserve IX."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "adapters",
+            "docs": [
+              "Adapters that are allowed to be used by this Reserve."
+            ],
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "AdapterInstance"
+                  }
+                },
+                4
+              ]
+            }
+          },
+          {
+            "name": "max_a_pct_change_per_day",
+            "docs": [
+              "Max percentage change per day for asset A exchange rate.",
+              "0 means no change is allowed, u16::MAX means any change is allowed."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "max_b_pct_change_per_day",
+            "docs": [
+              "Max percentage change per day for asset B exchange rate.",
+              "0 means no change is allowed, u16::MAX means any change is allowed."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "max_position_net_value_pct_change_per_day",
+            "docs": [
+              "Max percentage change per day for position net value.",
+              "0 means no change is allowed, u8::MAX means any change is allowed."
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Status",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          "u8"
+        ]
+      }
+    },
+    {
+      "name": "Step",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "kind",
+            "type": {
+              "defined": {
+                "name": "StepKind"
+              }
+            }
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "Status"
+              }
+            }
+          },
+          {
+            "name": "adapter_idx",
+            "type": "u8"
+          },
+          {
+            "name": "source_amount_kind",
+            "type": {
+              "defined": {
+                "name": "AmountKind"
+              }
+            }
+          },
+          {
+            "name": "_padding_align_u32",
+            "type": {
+              "array": [
+                "u8",
+                12
+              ]
+            }
+          },
+          {
+            "name": "source_amount",
+            "docs": [
+              "Exact amount of the tokens used by operation from source wallet. Affective when source_amount_source = EXACT_AMOUNT"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "liquidity_balance_delta",
+            "docs": [
+              "Balance changes (possibly) made as a result of the operation."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "asset_a_balance_delta",
+            "type": "u64"
+          },
+          {
+            "name": "asset_b_balance_delta",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "StepKind",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          "u8"
+        ]
+      }
+    },
+    {
+      "name": "StepParams",
+      "docs": [
+        "Used to init operations"
+      ],
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "kind",
+            "type": {
+              "defined": {
+                "name": "StepKind"
+              }
+            }
+          },
+          {
+            "name": "adapter_idx",
+            "type": "u8"
+          },
+          {
+            "name": "source_amount_kind",
+            "type": {
+              "defined": {
+                "name": "AmountKind"
+              }
+            }
+          },
+          {
+            "name": "_padding_align_u64",
+            "docs": [
+              "Padding to align next u64 field to 8-byte boundary (3 + 5 = 8)"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                5
+              ]
+            }
+          },
+          {
+            "name": "amount",
+            "docs": [
+              "Exact amount to use when source_amount_kind is EXACT_AMOUNT"
+            ],
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawRequest",
+      "docs": [
+        "Each queued withdraw request exists as separate PDA account."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "WithdrawRequestStatus"
+              }
+            }
+          },
+          {
+            "name": "allow_auto_claim",
+            "type": "u8"
+          },
+          {
+            "name": "user_tier",
+            "type": "u8"
+          },
+          {
+            "name": "_padding",
+            "type": {
+              "array": [
+                "u8",
+                5
+              ]
+            }
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount_requested",
+            "type": "u64"
+          },
+          {
+            "name": "amount_fulfilled",
+            "type": "u64"
+          },
+          {
+            "name": "liquidity_paid",
+            "type": "u64"
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "maturity_ts",
+            "type": "i64"
+          },
+          {
+            "name": "batch_id",
+            "type": "u64"
+          },
+          {
+            "name": "target_wallet",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawRequestStatus",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          "u8"
+        ]
+      }
+    }
+  ]
+}

@@ -1,6 +1,0 @@
-export { BaseModal } from './BaseModal'
-export { ModalRenderer } from './ModalRenderer'
-export { WithdrawModal } from './WithdrawModal'
-export { LockedWithdrawModal } from './LockedWithdrawModal'
-export { LockModal } from './LockModal'
-export { DepositModal } from './DepositModal'

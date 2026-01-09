@@ -1,0 +1,58 @@
+@use '@/styles/colors' as colors;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+// Варианты
+.default {
+  background-color: colors.$background-secondary;
+  color: colors.$text-primary;
+}
+
+.primary {
+  background-color: colors.$primary;
+  color: colors.$white;
+}
+
+.success {
+  background-color: colors.$success-light;
+  color: colors.$success;
+}
+
+.warning {
+  background-color: colors.$warning-light;
+  color: colors.$warning;
+}
+
+.error {
+  background-color: colors.$error-light;
+  color: colors.$error;
+}
+
+.info {
+  background-color: colors.$info-light;
+  color: colors.$info;
+}
+
+// Размеры
+.small {
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+.medium {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.large {
+  padding: 0.375rem 1rem;
+  font-size: 1rem;
+}
+

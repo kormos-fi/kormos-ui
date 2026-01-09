@@ -1,0 +1,98 @@
+@use '@/styles/colors' as colors;
+
+.inputWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  &.fullWidth {
+    width: 100%;
+  }
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: colors.$text-primary;
+}
+
+.inputContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid colors.$border;
+  border-radius: 8px;
+  background-color: colors.$background;
+  transition: all 0.2s ease-in-out;
+
+  &:focus-within {
+    border-color: colors.$primary;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.1);
+  }
+
+  &.error {
+    border-color: colors.$error;
+
+    &:focus-within {
+      box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+    }
+  }
+}
+
+.input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: colors.$text-primary;
+  background-color: transparent;
+  border: none;
+  outline: none;
+
+  &::placeholder {
+    color: colors.$text-muted;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &.withLeftIcon {
+    padding-left: 2.5rem;
+  }
+
+  &.withRightIcon {
+    padding-right: 2.5rem;
+  }
+}
+
+.leftIcon,
+.rightIcon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: colors.$text-muted;
+  pointer-events: none;
+}
+
+.leftIcon {
+  left: 0.75rem;
+}
+
+.rightIcon {
+  right: 0.75rem;
+}
+
+.helperText {
+  font-size: 0.875rem;
+  color: colors.$text-secondary;
+
+  &.error {
+    color: colors.$error;
+  }
+}
+

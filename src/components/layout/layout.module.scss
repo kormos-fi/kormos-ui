@@ -1,0 +1,60 @@
+@use '@/styles/colors' as colors;
+
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background: colors.$background;
+  border-bottom: 1px solid colors.$border;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.headerContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.navLink {
+  text-decoration: none;
+  color: colors.$text-secondary;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color 0.2s;
+  padding: 0.5rem 0;
+
+  &:hover {
+    color: colors.$text-primary;
+  }
+
+  &.active {
+    color: colors.$text-primary;
+    border-bottom: 2px solid colors.$text-primary;
+  }
+}
+
+.walletButton {
+  display: flex;
+  align-items: center;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+}
+

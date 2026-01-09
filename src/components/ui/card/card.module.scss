@@ -1,0 +1,52 @@
+@use '@/styles/colors' as colors;
+
+.card {
+  border-radius: 12px;
+  background-color: colors.$background;
+  transition: all 0.2s ease-in-out;
+
+  &.clickable {
+    cursor: pointer;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    &:focus {
+      outline: 2px solid colors.$accent;
+      outline-offset: 2px;
+    }
+  }
+}
+
+// Варианты
+.default {
+  border: 1px solid colors.$border;
+}
+
+.elevated {
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.outlined {
+  border: 2px solid colors.$border;
+}
+
+// Отступы
+.padding-none {
+  padding: 0;
+}
+
+.padding-small {
+  padding: 1rem;
+}
+
+.padding-medium {
+  padding: 1.5rem;
+}
+
+.padding-large {
+  padding: 2rem;
+}
+

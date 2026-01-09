@@ -1,29 +1,44 @@
-import tailwindcss from '@tailwindcss/vite'
-import react from '@vitejs/plugin-react'
-import path from 'path'
 import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 import { nodePolyfills } from 'vite-plugin-node-polyfills'
+import path from 'path'
 
+// https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
-    tailwindcss(),
     nodePolyfills({
       protocolImports: true,
-      include: ['buffer', 'process', 'events', 'util', 'stream'],
+      globals: {
+        Buffer: true,
+        global: true,
+        process: true,
+      },
     }),
   ],
   define: {
     'process.env': {},
-    global: 'globalThis',
+    'global': 'globalThis',
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, 'src'),
-      stream: 'stream-browserify',
+      '@': path.resolve(__dirname, './src'),
+      'stream': 'stream-browserify',
+      'crypto': 'crypto-browserify',
     },
   },
   server: {
-    host: true,
+    port: 3000,
+  },
+  optimizeDeps: {
+    esbuildOptions: {
+      target: 'esnext',
+    },
+    include: [
+      '@solana/web3.js',
+      '@coral-xyz/anchor',
+      '@solana/wallet-adapter-base',
+      '@solana/wallet-adapter-react',
+    ],
   },
 })
